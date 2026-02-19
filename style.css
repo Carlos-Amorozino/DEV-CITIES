@@ -1,0 +1,379 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    background-color: #000;
+    color: #eee;
+}
+
+header {
+    width: 80%;
+    height: 10vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    margin: auto;
+}
+
+header a {
+    color: #eee;
+    margin-right: 5%;
+    font-weight: 300;
+    cursor: pointer;
+}
+
+header a:hover {
+    text-decoration: underline;
+}
+
+main {
+    width: 100%;
+    height: 100vh;
+    margin-top: -10vh;
+    overflow: hidden;
+    position: relative;
+}
+
+main .list .list-item {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+}
+
+main .list .list-item img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    filter: brightness(50%);
+}
+
+main .list .list-item .content {
+    position: absolute;
+    top: 20%;
+    right: 10%;
+    padding-right: 10%;
+    width: 80%;
+    color: #eee;
+    text-shadow: 0 5px 10px #00000046;
+}
+
+main .list .list-item .content h1 {
+    font-size: 300%;
+    font-weight: 700;
+}
+
+main .list .list-item .content .buttons-div {
+    display: grid;
+    grid-template-columns: repeat(2, 10%);
+    grid-template-rows: 200%;
+    margin-top: 2%;
+    gap: 1%;
+}
+
+main .list .list-item .content .buttons-div button {
+    border: none;
+    background-color: #eee;
+    letter-spacing: 2px;
+    font-weight: 500;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+main .list .list-item .content .buttons-div button:hover {
+    background-color: transparent;
+    border: 1px solid #eee;
+    color: #eee;
+    transition: .7s;
+}
+
+main .list .list-item .content .buttons-div button:active {
+    border: none;
+    background-color: #eee;
+    color: #000;
+    letter-spacing: 2px;
+    font-weight: 500;
+    transition: 0s;
+}
+
+main .list .list-item .content .buttons-div button:nth-child(2) {
+    background-color: transparent;
+    border: 1px solid #eee;
+    color: #eee;
+}
+
+main .list .list-item .content .buttons-div button:nth-child(2):hover {
+    background-color: #eee;
+    border: 1px solid #eee;
+    color: #000000;
+    transition: .7s;
+}
+
+main .list .list-item .content .buttons-div button:nth-child(2):active {
+    background-color: transparent;
+    color: #eee;
+    transition: 0s;
+}
+
+main .thumb {
+    position: absolute;
+    bottom: 10%;
+    left: 55%;
+    display: flex;
+    gap: 2%;
+}
+
+main .thumb .thumb-item {
+    width: 10vw;
+    height: 25vh;
+    position: relative;
+    border: 2px solid #eee;
+}
+
+main .thumb .thumb-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+main .thumb .content {
+    color: #eee;
+    position: absolute;
+    bottom: 5%;
+    left: 5%;
+}
+
+main .arrows-div {
+    display: flex;
+    position: absolute;
+    bottom: 10vh;
+    left: 10vw;
+    align-items: center;
+    gap: 1vw;
+}
+
+main .arrows-div button {
+    border: none;
+    width: 3vw;
+    height: 3vw;
+    background-color: #eee4;
+    border: 1px solid #eee;
+    color: #eee;
+    cursor: pointer;
+    font-weight: 700;
+    text-align: center;
+}
+
+main .arrows-div button:hover {
+    color: #000;
+    background-color: #eee;
+    transition: .7s;
+}
+
+main .arrows-div button:active {
+    color: #eee;
+    background-color: transparent;
+    transition: 0s;
+}
+
+/* MOVIMENTO DA THUMB */
+
+main.next .thumb {
+    animation: nextThumb .5s linear 1 forwards;
+}
+
+@keyframes nextThumb {
+    from {
+        transform: translateX(5vw);
+    }
+}
+
+/* MOVIMENTO DA ÚLTIMA THUMB */
+
+main.next .thumb .thumb-item:nth-last-child(1) {
+    animation: lastThumbEffect .5s 1 forwards;
+}
+
+@keyframes lastThumbEffect {
+    from {
+        width: 0;
+        opacity: 0;
+    }
+}
+
+/* MOVIMENTO DOS TEXTOS */
+
+main .list .list-item:nth-last-child(1) .content .title,
+main .list .list-item:nth-last-child(1) .content .description,
+main .list .list-item:nth-last-child(1) .content button {
+    transform: translateY(50px);
+    filter: blur(20px);
+    opacity: 0;
+    animation: showContent .5s 1s linear 1 forwards;
+}
+
+@keyframes showContent {
+    to {
+        transform: translateY(0);
+        filter: blur(0);
+        opacity: 1;
+    }
+}
+
+main .list .list-item:nth-last-child(1) .content .title {
+    animation-delay: 1s;
+}
+
+main .list .list-item:nth-last-child(1) .content .description {
+    animation-delay: 1.2s;
+}
+
+main .list .list-item:nth-last-child(1) .content button {
+    animation-delay: 1.4s;
+}
+
+/* MAIN ANIMATION */
+
+main.next .list .list-item:nth-last-child(1) img {
+    width: 10vw;
+    height: 25vh;
+    position: absolute;
+    bottom: 20vh;
+    left: 60%;
+    animation: showMainImage .5s linear 1 forwards;
+}
+
+@keyframes showMainImage {
+    to {
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+/* MAIN BACK  */
+
+main.back .list .list-item:nth-child(1) img {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    animation: hideMainImage .5s linear 1 forwards;
+}
+
+@keyframes hideMainImage {
+    to {
+        width: 0;
+        height: 0;
+        bottom: 20vh;
+        left: 60%;
+    }
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 900px) {
+    main .list .list-item .content {
+        top: 10%;
+        right: 10%;
+        font-size: 100%;
+    }
+
+    main .list .list-item .content .buttons-div {
+        gap: 25vw;
+    }
+
+    main .list .list-item .content .buttons-div button {
+    border: none;
+    background-color: #eee;
+    width: 30vw;
+}
+
+    main .thumb {
+        position: absolute;
+        bottom: 10%;
+        left: 30%;
+        display: flex;
+        gap: 2%;
+    }
+
+    main .thumb .thumb-item {
+        width: 30vw;
+        height: 25vh;
+    }
+
+    main .arrows-div {
+        position: absolute;
+        left: 5vw;
+        bottom: 10vh;
+        width: 20vw;
+        height: 25vh;
+    }
+
+    main .arrows-div button {
+        width: 20vw;
+        position: absolute;
+        font-size: 300%;
+    }
+
+    main .arrows-div .back-arrow {
+        top: 0%;
+        height: 48%;
+    }
+
+    main .arrows-div .next-arrow {
+        top: 52%;
+        height: 48%;
+    }
+
+    /* NEXT MAIN ANIMATION */
+    
+    main.next .list .list-item:nth-last-child(1) img {
+        width: 10vw;
+        height: 25vh;
+        position: absolute;
+        bottom: 20vh;
+        left: 40%;
+        animation: showMainImage .5s linear 1 forwards;
+    }
+
+    @keyframes showMainImage {
+        to {
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+    }
+
+    /* BACK MAIN ANIMATION */
+
+    main.back .list .list-item:nth-child(1) img {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    animation: hideMainImage .5s linear 1 forwards;
+}
+
+@keyframes hideMainImage {
+    to {
+        width: 0;
+        height: 0;
+        bottom: 20vh;
+        left: 45%;
+    }
+}
+
+}
